@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#071311">
-    <meta name="description" content="Discover Kenyan stories, support local filmmakers and watch on Brainiax.">
-    <title>Brainiax — Stories from here</title>
+    <meta name="description" content="Discover African stories and learn about film investment projects across the continent on Brainiax.">
+    <title>Brainiax — African stories, everywhere</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,6 +21,7 @@
         --teal: #24b49c;
         --teal-light: #71dfc6;
         --gold: #f0c77b;
+        --brand-size: 17px;
         --font: "DM Sans", sans-serif;
         --display: "Manrope", sans-serif;
       }
@@ -51,11 +52,22 @@
       }
       .brand { display: flex; align-items: center; gap: 12px; }
       .brand img { width: 52px; height: 52px; object-fit: cover; object-position: center; border-radius: 50%; }
-      .brand-name { font: 800 17px var(--display); letter-spacing: .16em; }
-      .brand-name span { display: block; margin-top: 2px; color: var(--teal-light); font: 600 8px var(--font); letter-spacing: .34em; }
+      .brand-name { font: 800 var(--brand-size)/1.1 var(--display); letter-spacing: .08em; white-space: nowrap; }
+      .brand-name span { display: block; margin-top: 4px; color: var(--teal-light); font: 600 8px/1 var(--font); letter-spacing: .34em; }
       .nav { display: flex; gap: 34px; margin-left: 60px; color: #b6c3bd; font-size: 13px; }
       .nav a { transition: color .18s ease; }
       .nav a:hover { color: var(--teal-light); }
+      .ai-nav-link {
+        display:inline-flex; align-items:center; gap:7px; align-self:center;
+        border:1px solid rgba(183,153,255,.44); border-radius:999px; padding:8px 12px;
+        background:linear-gradient(110deg,rgba(117,73,203,.2),rgba(36,180,156,.1));
+        color:#e4d7ff; font-size:11px; font-weight:800; letter-spacing:.06em;
+        cursor:pointer; box-shadow:0 0 18px rgba(151,104,235,.12);
+        transition:background .18s ease, box-shadow .18s ease, transform .18s ease;
+      }
+      .ai-nav-link:hover { background:linear-gradient(110deg,rgba(117,73,203,.34),rgba(36,180,156,.2)); box-shadow:0 0 24px rgba(151,104,235,.25); transform:translateY(-1px); }
+      .ai-spark { color:#c6a9ff; font-size:15px; line-height:1; }
+      .ai-soon { border-radius:999px; padding:3px 5px; background:rgba(198,169,255,.16); color:#c6a9ff; font-size:8px; letter-spacing:.08em; }
       .top-actions { display: flex; align-items: center; gap: 12px; }
       .button {
         border: 0;
@@ -217,7 +229,7 @@
         display: flex; align-items: center; justify-content: space-between; font-size: 11px;
       }
       footer img { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; }
-      .footer-brand { display: flex; align-items: center; gap: 9px; color: #dae3dd; font-weight: 700; }
+      .footer-brand { display: flex; align-items: center; gap: 9px; color: #dae3dd; font: 800 var(--brand-size)/1.1 var(--display); letter-spacing: .08em; }
       .mpesa-note { color: #8c9f96; }
 
       .modal-backdrop {
@@ -339,7 +351,8 @@
       @media (max-width: 650px) {
         .topbar { height: 68px; padding: 0 5%; }
         .brand img { width: 42px; height: 42px; }
-        .brand-name { font-size: 14px; }
+        :root { --brand-size: 14px; }
+        .brand-name span { font-size: 7px; }
         .nav {
           display: none; position: absolute; top: 67px; left: 0; right: 0; margin: 0; padding: 18px 5%;
           background: #0b1916; border-bottom: 1px solid var(--line); flex-direction: column; gap: 18px;
@@ -393,48 +406,52 @@
       <header class="topbar">
         <a class="brand" href="#" aria-label="Brainiax home">
           <img src="./brainiax.jpeg" alt="">
-          <div class="brand-name">BRAINiax<span>MOTION PICTURES</span></div>
+          <div class="brand-name">Brainiax<span>MOTION PICTURES</span></div>
         </a>
         <nav class="nav" id="main-nav" aria-label="Main navigation">
           <a href="#new-releases">Watch</a>
           <a href="#trending">Trending</a>
-          <a href="#campaigns">Crowdfund</a>
+          <a href="#campaigns">Invest</a>
           <a href="#creators">For filmmakers</a>
-          <button type="button" class="text-link" data-portal="creator">Creator studio</button>
+          <a class="ai-nav-link" href="./brainiax-ai.html" aria-label="Learn about upcoming Brainiax AI tools">
+            <span class="ai-spark" aria-hidden="true">✦</span> Brainiax AI <span class="ai-soon">COMING SOON</span>
+          </a>
+          <button type="button" class="text-link" data-portal="filmmaker">Creator studio</button>
         </nav>
         <div class="top-actions">
-          <button class="button ghost small" data-auth="signin">Sign in</button>
-          <button class="button small" data-payment="viewer">Get started</button>
+          <button class="button ghost small" id="account-button" data-auth="signin">Sign in</button>
+          <button class="button small" id="get-started-button" data-auth="signup">Get started</button>
+          <button class="button ghost small" id="signout-button" type="button" hidden>Sign out</button>
           <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
         </div>
       </header>
 
       <main>
-        <section class="hero" aria-labelledby="hero-title">
+        <div class="hero">
           <div class="hero-content">
-            <div class="eyebrow">Kenyan stories. Shared with the world.</div>
+            <div class="eyebrow">African stories. Shared with the world.</div>
             <h1 id="hero-title">Your next story<br>starts <em>right here.</em></h1>
-            <p class="hero-copy">Stream fresh Kenyan films, back the next generation of filmmakers, and keep local stories moving.</p>
+            <p class="hero-copy">Discover films from across Africa, invest in the next generation of storytellers, and share our stories with the world.</p>
             <div class="hero-buttons">
               <button class="button" data-payment="viewer">Explore membership <span aria-hidden="true">→</span></button>
-              <a class="button ghost" href="#campaigns">Back a film</a>
+              <a class="button ghost" href="#campaigns">Invest in a film</a>
             </div>
             <div class="hero-meta">
               <div class="avatars" aria-hidden="true"><i class="avatar"></i><i class="avatar"></i><i class="avatar"></i><i class="avatar"></i></div>
               <span>Made here. Watched everywhere.</span>
             </div>
           </div>
-          <div class="hero-art" aria-label="Featured Kenyan film">
-            <div class="float-card"><span>Watch local, support local</span><b>Stories worth sharing</b></div>
+          <div class="hero-art" aria-label="Featured African film">
+            <div class="float-card"><span>Watch African, support African</span><b>Stories worth sharing</b></div>
             <div class="feature-poster">
               <div class="poster-label">
                 <span class="poster-tag">Brainiax spotlight</span>
                 <h2>Where We Belong</h2>
-                <p>Drama · Kenya · 2025</p>
+                <p>Drama · Africa · 2025</p>
               </div>
             </div>
           </div>
-        </section>
+        </div>
 
         <section class="content-section" id="new-releases" aria-labelledby="new-title">
           <div class="section-head">
@@ -444,19 +461,19 @@
           <div class="film-grid">
             <article class="film-card" data-film="The Long Way Home">
               <div class="film-art one"><button class="watch-button" type="button" aria-label="Add The Long Way Home to Watch Later">＋ Watch later</button><span class="play-icon">▶</span><div class="art-bottom"><span class="pill">NEW</span><span>1h 42m</span></div></div>
-              <h3 class="film-title">The Long Way Home</h3><p class="film-meta">Drama <span>·</span> Kenya</p>
+              <h3 class="film-title">The Long Way Home</h3><p class="film-meta">Drama <span>·</span> East Africa</p>
             </article>
             <article class="film-card" data-film="Saltwater">
               <div class="film-art two"><button class="watch-button" type="button" aria-label="Add Saltwater to Watch Later">＋ Watch later</button><span class="play-icon">▶</span><div class="art-bottom"><span class="pill">NEW</span><span>1h 28m</span></div></div>
-              <h3 class="film-title">Saltwater</h3><p class="film-meta">Coming of age <span>·</span> Kenya</p>
+              <h3 class="film-title">Saltwater</h3><p class="film-meta">Coming of age <span>·</span> West Africa</p>
             </article>
             <article class="film-card" data-film="The Green Line">
               <div class="film-art three"><button class="watch-button" type="button" aria-label="Add The Green Line to Watch Later">＋ Watch later</button><span class="play-icon">▶</span><div class="art-bottom"><span class="pill">NEW</span><span>48 min</span></div></div>
-              <h3 class="film-title">The Green Line</h3><p class="film-meta">Documentary <span>·</span> Nairobi</p>
+              <h3 class="film-title">The Green Line</h3><p class="film-meta">Documentary <span>·</span> East Africa</p>
             </article>
             <article class="film-card" data-film="After the Rain">
               <div class="film-art four"><button class="watch-button" type="button" aria-label="Add After the Rain to Watch Later">＋ Watch later</button><span class="play-icon">▶</span><div class="art-bottom"><span class="pill">NEW</span><span>1h 36m</span></div></div>
-              <h3 class="film-title">After the Rain</h3><p class="film-meta">Romance <span>·</span> Kenya</p>
+              <h3 class="film-title">After the Rain</h3><p class="film-meta">Romance <span>·</span> Southern Africa</p>
             </article>
           </div>
         </section>
@@ -488,7 +505,7 @@
 
         <section class="content-section" id="campaigns" aria-labelledby="campaign-title">
           <div class="section-head">
-            <div><h2 id="campaign-title">Supporting Crowdfunding Projects</h2><p>Help filmmakers bring their next idea to life.</p></div>
+            <div><h2 id="campaign-title">Invest in African Films</h2><p>Explore film projects across Africa seeking investors.</p></div>
             <a class="text-link" href="#campaigns">All projects <span aria-hidden="true">→</span></a>
           </div>
           <div class="campaign-grid">
@@ -500,7 +517,7 @@
                 <p>A neighbourhood finds its voice as the city around it changes.</p>
                 <div class="funding-info"><span>KES 186,500 raised</span><span>62%</span></div>
                 <div class="progress" aria-label="62 percent funded"><span style="width:62%"></span></div>
-                <div class="campaign-bottom"><small>124 backers · 18 days left</small><button class="button" data-pledge="Under the Jacaranda">Support</button></div>
+                <div class="campaign-bottom"><small>Investor pool up to 40% · 18 days left</small><button class="button" data-investment="Under the Jacaranda">View investment</button></div>
               </div>
             </article>
             <article class="campaign-card">
@@ -511,21 +528,21 @@
                 <p>A documentary preserving the stories carried by the river.</p>
                 <div class="funding-info"><span>KES 84,000 raised</span><span>42%</span></div>
                 <div class="progress" aria-label="42 percent funded"><span style="width:42%"></span></div>
-                <div class="campaign-bottom"><small>67 backers · 26 days left</small><button class="button" data-pledge="Voices of the Tana">Support</button></div>
+                <div class="campaign-bottom"><small>Investor pool up to 40% · 26 days left</small><button class="button" data-investment="Voices of the Tana">View investment</button></div>
               </div>
             </article>
           </div>
         </section>
 
         <aside class="creator-banner" id="creators">
-          <div><div class="eyebrow">For Kenyan filmmakers</div><h2>Your story. Your audience. Your numbers.</h2><p>Join Brainiax to share your work and see transparent revenue splits.</p></div>
+          <div><div class="eyebrow">For African filmmakers</div><h2>Your story. Your audience. Your numbers.</h2><p>Join Brainiax to share your work and see transparent revenue splits.</p></div>
           <button class="button" data-payment="creator">Join as a filmmaker <span aria-hidden="true">→</span></button>
         </aside>
       </main>
       <footer>
-        <div class="footer-brand"><img src="./brainiax.jpeg" alt=""> BRAINiax</div>
-        <span class="mpesa-note">Kenyan stories · M-Pesa-ready demo</span>
-        <button type="button" class="text-link" data-portal="admin">Admin demo</button>
+        <div class="footer-brand"><img src="./brainiax.jpeg" alt=""> Brainiax</div>
+        <span class="mpesa-note">African stories · M-Pesa-ready demo</span>
+        <button type="button" class="text-link" data-portal="admin">Admin</button>
         <span>© 2025 Brainiax Motion Pictures</span>
       </footer>
     </div>
@@ -539,7 +556,7 @@
         <div id="subscription-content">
           <div class="plan-pick" id="plan-pick"></div>
         </div>
-        <div id="pledge-content" hidden>
+        <div id="investment-content" hidden>
           <div class="campaign-amounts">
             <button type="button" class="amount-button selected" data-amount="500">KES 500</button>
             <button type="button" class="amount-button" data-amount="1000">KES 1,000</button>
@@ -547,13 +564,14 @@
             <button type="button" class="amount-button" data-amount="custom">Other</button>
           </div>
           <div class="form-row" id="custom-amount-row" hidden>
-            <label for="custom-amount">Enter pledge amount (KES)</label>
+            <label for="custom-amount">Enter investment amount (KES)</label>
             <input id="custom-amount" type="number" min="50" step="50" placeholder="e.g. 750">
           </div>
         </div>
+        <div class="demo-banner" id="investment-disclosure" hidden>Proposed funding split: investors may fund 1–40% of the project budget; filmmakers/producers contribute the remaining 60–99%. This percentage is a share of project funding, not a guaranteed return. Revenue-share percentage, eligible revenue definition, term, payout schedule, and investor rights are not yet published. You can record non-binding demo interest only; this is not an offer and no payment is taken.</div>
         <div class="payment-box">
-          <h3>M-Pesa STK Push</h3>
-          <p class="payment-steps">Enter your Safaricom number and request a payment prompt. You would approve it on your handset; never enter your M-Pesa PIN on this website.</p>
+          <h3>Pay by M-Pesa Till</h3>
+          <p class="payment-steps" id="payment-steps">Sign in, then request payment instructions. You will pay to our Buy Goods till and enter the M-Pesa confirmation code. Never share your M-Pesa PIN.</p>
           <p class="payment-summary" id="payment-summary"></p>
           <p class="reference" id="payment-reference"></p>
         </div>
@@ -561,8 +579,12 @@
           <label for="payer-phone">M-Pesa phone number</label>
           <input id="payer-phone" type="tel" inputmode="tel" placeholder="07XX XXX XXX" autocomplete="tel">
         </div>
-        <button class="button submit-payment" type="button" id="confirm-payment">Request M-Pesa prompt</button>
-        <p class="disclaimer">Demo only: no STK request is sent, no money is collected, and no account access is activated. Payment status must be verified by a secure Daraja callback in a configured backend.</p>
+        <div class="form-row" id="mpesa-code-row" hidden>
+          <label for="mpesa-code">M-Pesa confirmation code (from the SMS)</label>
+          <input id="mpesa-code" maxlength="10" autocapitalize="characters" placeholder="e.g. SLK4H7XQ2P">
+        </div>
+        <button class="button submit-payment" type="button" id="confirm-payment">Get payment instructions</button>
+        <p class="disclaimer">Payments are confirmed manually by an administrator against the till statement; access activates only after confirmation. Film-investment interest is non-binding and no money is taken.</p>
         <div class="status-message" id="payment-status" role="status"></div>
       </div>
     </div>
@@ -577,6 +599,10 @@
           <button class="portal-tab creator-only" data-view="projects">Funding projects</button>
           <button class="portal-tab creator-only" data-view="ads">Ad slots</button>
           <button class="portal-tab creator-only" data-view="content">Content</button>
+          <button class="portal-tab viewer-only" data-view="viewer-dashboard">My viewing</button>
+          <button class="portal-tab supporter-only" data-view="crowdfunder-dashboard">Investor home</button>
+          <button class="portal-tab advertiser-only" data-view="advertiser-dashboard">Advertiser home</button>
+          <button class="portal-tab advertiser-only" data-view="advertiser-slots">Browse ad slots</button>
           <button class="portal-tab admin-only" data-view="admin-dashboard">Dashboard</button>
           <button class="portal-tab admin-only" data-view="review">Content review</button>
           <button class="portal-tab admin-only" data-view="admin-campaigns">Campaigns & escrow</button>
@@ -587,21 +613,19 @@
         </nav>
         <div class="portal-view" data-panel="overview">
           <div class="portal-grid">
-            <div class="metric"><span>Subscription gross</span><b>KES 24,000</b><small>Creator share · KES 12,000</small></div>
-            <div class="metric"><span>Advertising gross</span><b>KES 8,000</b><small>Creator share · KES 5,600</small></div>
-            <div class="metric"><span>Campaign pledges</span><b>KES 186,500</b><small>Escrow · KES 0 released</small></div>
+            <div class="metric"><span>Filmmaker plan</span><b id="cr-plan">No active plan</b><small>Required to submit films</small></div>
+            <div class="metric"><span>Films submitted</span><b id="cr-films">0</b><small id="cr-films-detail"></small></div>
+            <div class="metric"><span>Campaigns</span><b id="cr-campaigns">0</b><small id="cr-campaigns-detail"></small></div>
           </div>
-          <div class="portal-card"><h3>Transparent revenue calculation</h3>
-            <div class="formula">Subscription: gross KES 24,000 × 50% creator share = <strong>KES 12,000 creator / KES 12,000 platform</strong>.</div>
-            <div class="formula">Advertising: gross KES 8,000 × 70% creator share = <strong>KES 5,600 creator / KES 2,400 platform</strong>.</div>
-            <p class="portal-note">Illustrative seeded demo totals, not payable balances. Crowdfunding escrow is accounted for separately and is excluded from subscription and advertising revenue.</p>
-          </div>
+          <div class="portal-card"><h3>Earnings &amp; payouts</h3><div class="portal-list" id="cr-earnings"></div><form id="payout-form" class="portal-form"><input name="amount" type="number" min="100" placeholder="Payout amount (KES, min 100)" required><button class="button" type="submit">Request payout</button></form><p class="portal-note">Earnings are attributed by views (subscriptions) and impressions (ads). Payouts are sent manually by an admin to your registered phone.</p><div class="portal-list" id="cr-payouts"></div></div>
+          <div class="portal-card"><h3>My payments</h3><div class="portal-list" id="creator-payments"></div><button class="button small" type="button" data-payment="creator">Buy filmmaker plan</button></div>
           <div class="portal-card"><h3>Watch Later</h3><div class="portal-list" id="watch-later-list"></div></div>
         </div>
         <div class="portal-view" data-panel="projects" hidden>
-          <div class="portal-card"><h3>Active campaign · Under the Jacaranda</h3><p>KES 186,500 of KES 300,000 · 124 backers · Deadline 18 days away · Status: funding.</p><div class="progress"><span style="width:62%"></span></div><p>Reward tiers: KES 500 — digital premiere credit · KES 2,500 — signed poster · KES 10,000 — associate producer credit.</p><div class="portal-list"><div class="portal-row"><strong>Milestone 1 · Script and pre-production</strong><span>Awaiting admin review · No funds released</span></div><div class="portal-row"><strong>Milestone 2 · Principal photography</strong><span>Locked until goal met</span></div></div></div>
-          <form id="campaign-form" class="portal-card"><h3>Create a funding project</h3><div class="portal-form"><input name="title" placeholder="Project title" required><input name="goal" type="number" min="1000" placeholder="Funding goal (KES)" required><textarea class="wide" name="synopsis" placeholder="Synopsis" required></textarea><input name="deadline" type="date" required><input name="rewards" placeholder="Reward tiers (e.g. 500: premiere credit)" required><button class="button wide" type="submit">Save demo campaign</button></div><div class="portal-list" id="created-campaigns"></div></form>
-          <div class="portal-card"><h3>Escrow policy</h3><p>Pledges are separate ledger entries from subscriptions. Funds remain held until the goal is met and an admin approves each milestone tranche. Refunds after an unmet deadline are not implemented in this browser demo.</p></div>
+          <div class="portal-card"><h3>Active campaign · Under the Jacaranda</h3><p>Total budget KES 750,000 · Investor target KES 300,000 (40%) · Filmmaker/producer contribution KES 450,000 (60%). KES 186,500 raised from 124 investors · Deadline 18 days away.</p><div class="progress"><span style="width:62%"></span></div><p>Funding percentages are not returns. Revenue-share offer terms are not published and must be disclosed before accepting investment.</p><div class="portal-list"><div class="portal-row"><strong>Milestone 1 · Script and pre-production</strong><span>Awaiting admin review · No funds released</span></div><div class="portal-row"><strong>Milestone 2 · Principal photography</strong><span>Locked until goal met</span></div></div></div>
+          <form id="campaign-form" class="portal-card"><h3>Create a film investment campaign</h3><div class="portal-form"><input name="title" placeholder="Project title" required><input name="goal" type="number" min="1000" placeholder="Total project budget (KES)" required><textarea class="wide" name="synopsis" placeholder="Synopsis" required></textarea><input name="deadline" type="date" required><label>Investor funding target (% of budget)<input name="investorFundingPercent" type="number" min="1" max="40" value="40" required></label><div class="formula wide" id="producer-contribution-preview">Investors: 40% · Filmmaker/producer contribution: 60%. This is a funding split, not a guaranteed investment return.</div><textarea class="wide" name="investmentTerms" placeholder="Proposed revenue-share terms (legal review required)" required></textarea><button class="button wide" type="submit">Submit campaign for review</button></div><p class="portal-note">Campaigns need admin approval. Do not solicit funds until campaign terms and legal disclosures are approved.</p><div class="portal-list" id="created-campaigns"></div></form>
+          <div class="portal-card"><h3>My campaigns: funds &amp; milestones</h3><div class="portal-list" id="cr-milestones"></div></div>
+          <div class="portal-card"><h3>Investment escrow policy</h3><p>Investor money is held (recorded) separately from subscriptions and ads. An admin releases each milestone tranche after reviewing your evidence. Investors can claim refunds until the first release. Terms are a draft pending legal review.</p></div>
         </div>
         <div class="portal-view" data-panel="ads" hidden>
           <div class="portal-card"><h3>Available sample advertising slots</h3><div class="portal-list">
@@ -613,84 +637,95 @@
           <div class="formula">Default split: gross ad revenue × 70% creator = creator net; × 30% platform commission = platform net.</div>
         </div>
         <div class="portal-view" data-panel="content" hidden>
-          <div class="portal-card"><h3>Content library</h3><div class="portal-list"><div class="portal-row"><strong>The Long Way Home</strong><span>Published · Demo watch time 1,240 h</span></div><div class="portal-row"><strong>Milele</strong><span>Published · Demo watch time 980 h</span></div></div></div>
-          <form id="content-form" class="portal-card"><h3>Submit a film for review</h3><div class="portal-form"><input name="title" placeholder="Film title" required><select name="genre"><option>Drama</option><option>Documentary</option><option>Comedy</option><option>Thriller</option></select><textarea class="wide" name="synopsis" placeholder="Synopsis" required></textarea><input name="release" type="date"><input name="thumbnail" type="file" accept="image/*"><input class="wide" name="video" type="file" accept="video/*" required><button class="button wide" type="submit">Add to local review queue</button></div><div class="portal-list" id="created-submissions"></div></form>
-          <p class="portal-note">This frontend cannot upload media or transcode HLS. Production requires authenticated storage uploads, a transcoding worker and subscription checks on manifest/segment delivery.</p>
+          
+          <form id="content-form" class="portal-card"><h3>Submit a film for review</h3><div class="portal-form"><input name="title" placeholder="Film title" required><select name="genre"><option>Drama</option><option>Documentary</option><option>Comedy</option><option>Thriller</option></select><textarea class="wide" name="synopsis" placeholder="Synopsis" required></textarea><input name="release" type="date"><select name="rating" required><option value="">Age rating</option><option>GE</option><option>PG</option><option>13</option><option>16</option><option>18</option></select><input name="kfcb_ref" placeholder="KFCB certificate no. (optional)"><fieldset class="wide" id="compliance-list"><legend>Compliance checklist (all required)</legend></fieldset><p class="portal-note wide">After submitting, upload the video file below. Admins can only approve a film once its video is ready.</p><button class="button wide" type="submit">Submit for review</button></div><div class="portal-list" id="created-submissions"></div></form>
+          <div class="portal-card"><h3>My films &amp; video upload</h3><div class="portal-list" id="film-uploads"></div><p class="portal-note">MP4 or WebM, up to 300 MB. Videos are transcoded to 720p when possible and can only be watched by subscribers.</p></div>
         </div>
         <div class="portal-view" data-panel="review" hidden>
-          <div class="portal-card"><h3>Content review queue</h3><div id="review-queue" class="portal-list"><div class="portal-row"><div><strong>Submitted film · Sample title</strong><br><span>KFCB checklist: classification certificate, age rating, content advisories, rights clearance</span></div><button type="button" class="button small" data-review="Sample title">Approve</button></div></div></div>
-          <div class="portal-card"><h3>Crowdfunding milestones</h3><div class="portal-row"><div><strong>Under the Jacaranda · Script and pre-production</strong><br><span>Goal met required before tranche release</span></div><button type="button" class="button small" data-milestone="Script and pre-production">Review</button></div><p class="portal-note">Approvals in this prototype are visual demo actions only; they do not release funds.</p></div>
-          <div class="portal-card"><h3>Reconciliation snapshot</h3><div class="portal-list"><div class="portal-row"><strong>Subscription revenue</strong><span>KES 24,000 gross · 12,000 / 12,000 split</span></div><div class="portal-row"><strong>Ad revenue</strong><span>KES 8,000 gross · 5,600 / 2,400 split</span></div><div class="portal-row"><strong>Crowdfunding</strong><span>KES 186,500 held in escrow · separate ledger</span></div></div></div>
+          <div class="portal-card"><h3>Content review queue</h3><p class="portal-note">KFCB checklist: classification certificate, age rating, content advisories, rights clearance.</p><div id="review-queue" class="portal-list"></div></div>
         </div>
         <div class="portal-view" data-panel="settings" hidden>
-          <form id="settings-form" class="portal-card"><h3>Platform settings (local demo only)</h3><div class="portal-form"><label>Daily subscription (KES)<input name="daily" type="number" min="10" max="20" value="20"></label><label>Monthly subscription (KES)<input name="monthly" type="number" min="1" value="300"></label><label>Subscription creator share (%)<input name="subShare" type="number" min="0" max="100" value="50"></label><label>Ad creator share (%)<input name="adShare" type="number" min="0" max="100" value="70"></label><label>Ad commission (%)<input name="commission" type="number" min="0" max="100" value="30"></label><label>Unmet goal policy<select name="refund"><option>Refund to original M-Pesa source</option><option>Platform credit (configurable)</option></select></label><button class="button wide" type="submit">Save demo settings</button></div></form>
+          <form id="settings-form" class="portal-card"><h3>Platform settings</h3><div class="portal-form"><label>Payment till number (Buy Goods)<input name="till" inputmode="numeric" pattern="\d{5,7}" value="555555"></label><label>Daily subscription (KES)<input name="daily" type="number" min="10" max="20" value="20"></label><label>Monthly subscription (KES)<input name="monthly" type="number" min="1" value="300"></label><label>Filmmaker monthly (KES)<input name="creator_monthly" type="number" min="1" value="300"></label><label>Subscription creator share (%)<input name="sub_share" type="number" min="0" max="100" value="50"></label><label>Ad creator share (%)<input name="ad_share" type="number" min="0" max="100" value="70"></label><label>Unmet goal policy<select name="refund"><option>Refund to original M-Pesa source</option><option>Platform credit (configurable)</option></select></label><button class="button wide" type="submit">Save settings</button></div><p class="portal-note">Saved on the server and audit-logged. Ad platform commission = 100% − ad creator share.</p></form>
           <p class="portal-note">Changes are stored only in this browser. Production changes require role-based authorization and audited server-side settings.</p>
         </div>
         <div class="portal-view" data-panel="admin-dashboard" hidden>
           <div class="portal-grid">
-            <div class="metric"><span>Registered users</span><b>1,284</b><small>Seeded demo count</small></div>
-            <div class="metric"><span>Active subscriptions</span><b>846</b><small>Viewer and creator plans</small></div>
-            <div class="metric"><span>Pending review</span><b id="admin-pending-count">1</b><small>Content, payments and campaigns</small></div>
+            <div class="metric"><span>Registered users</span><b id="adm-users">–</b><small id="adm-roles"></small></div>
+            <div class="metric"><span>Active subscriptions</span><b id="adm-subs">–</b><small>Confirmed, unexpired</small></div>
+            <div class="metric"><span>Payments awaiting review</span><b id="admin-pending-count">–</b><small>Payments, films and campaigns</small></div>
           </div>
-          <div class="portal-card"><h3>Admin activity</h3><div class="portal-list">
-            <div class="portal-row"><strong>Content review</strong><span>1 submitted film awaiting checklist review</span></div>
-            <div class="portal-row"><strong>Campaign escrow</strong><span>Under the Jacaranda · KES 186,500 held</span></div>
-            <div class="portal-row"><strong>Payment callbacks</strong><span>Demo mode · no live Daraja connection</span></div>
-          </div></div>
-          <div class="demo-banner">Admin demo mode: this dashboard uses sample records. Review actions and settings are local-only and cannot move funds, activate accounts, or change production data.</div>
+          <div class="portal-card"><h3>Payment collection</h3><p>Customers pay by M-Pesa <b>Buy Goods</b> to Till <b id="adm-till">555555</b> (placeholder till) with their Brainiax reference, then submit the M-Pesa confirmation code. Review each code against your till statement before confirming.</p></div>
+          <div class="portal-card"><h3>Payout requests</h3><div class="portal-list" id="adm-payouts"></div></div>
+          <div class="portal-card"><h3>Password reset requests</h3><div class="portal-list" id="adm-resets"></div><p class="portal-note">Verify the person by phone, issue a one-time code and read it to them.</p></div>
+          <div class="portal-card"><h3>Recent admin activity</h3><div class="portal-list" id="adm-audit"></div></div>
         </div>
-        <div class="portal-view" data-panel="admin-campaigns" hidden>
-          <div class="portal-card"><h3>Campaigns & escrow</h3><div class="portal-row"><div><strong>Under the Jacaranda</strong><br><span>Goal KES 300,000 · raised KES 186,500 · 62% · 124 backers</span></div><span class="admin-status">Funding</span></div>
-            <div class="progress"><span style="width:62%"></span></div>
-            <div class="portal-row"><div><strong>Milestone 1 · Script and pre-production</strong><br><span>Creator evidence submitted · requested tranche KES 45,000</span></div><button type="button" class="button small" data-admin-milestone="Script and pre-production">Review milestone</button></div>
-            <div class="portal-row"><div><strong>Milestone 2 · Principal photography</strong><br><span>Locked until campaign reaches funding goal</span></div><span class="admin-status">Locked</span></div>
-            <p class="portal-note">Escrow is separate from subscription and advertising revenue. Demo approval does not release funds.</p>
-          </div>
-          <div class="portal-card"><h3>Unmet-goal policy</h3><p>Current demo setting: refund pledges to the original M-Pesa source if a campaign misses its deadline. Production refunds require verified transaction references and idempotent ledger entries.</p></div>
+                <div class="portal-view" data-panel="admin-campaigns" hidden>
+          <div class="portal-card"><h3>Campaign applications</h3><div class="portal-list" id="adm-campaigns"></div><p class="portal-note">Approving a campaign lists it for review only. No investor money is collected or released; escrow and milestone tranches need legal terms and a ledger first.</p></div>
+          <div class="portal-card"><h3>Escrow ledger</h3><div class="portal-list" id="adm-escrow"></div><p class="portal-note">Releasing a milestone only records it; send the money from the till to the filmmaker, then it is audit-logged.</p></div>
+          <div class="portal-card"><h3>Investor interests (non-binding)</h3><div class="portal-list" id="adm-interests"></div></div>
         </div>
         <div class="portal-view" data-panel="admin-users" hidden>
+          <div class="portal-card"><h3>Users & subscriptions</h3><div class="portal-list" id="adm-user-list"></div><p class="portal-note">Suspending a user signs them out and blocks sign-in. All actions are audit-logged.</p></div>
+        </div>
+                <div class="portal-view" data-panel="admin-finance" hidden>
+          <div class="portal-card"><h3>Revenue reconciliation (confirmed payments)</h3><div class="portal-list" id="adm-revenue"></div></div>
+          <div class="portal-card"><h3>Payments</h3><div class="portal-list" id="admin-transactions"></div><p class="portal-note">Confirm only after matching the M-Pesa code and amount on your Till statement. Confirming a subscription activates access.</p></div>
+        </div>
+                <div class="portal-view" data-panel="admin-ads" hidden>
+          <div class="portal-card"><h3>Ad slot bookings</h3><div class="portal-list" id="adm-ad-bookings"></div><p class="portal-note">A booking is confirmed when its payment is confirmed under Revenue & reconciliation. Scheduling and impression tracking need the streaming player.</p></div>
+        </div>
+      
+        <div class="portal-view" data-panel="viewer-dashboard" hidden>
           <div class="portal-grid">
-            <div class="metric"><span>Viewers</span><b>1,146</b><small>Seeded demo count</small></div>
-            <div class="metric"><span>Creators</span><b>82</b><small>Seeded demo count</small></div>
-            <div class="metric"><span>Advertisers</span><b>56</b><small>Seeded demo count</small></div>
+            <div class="metric"><span>Membership</span><b id="viewer-membership">No active plan</b><small>Confirmed payments only</small></div>
+            <div class="metric"><span>Watch Later</span><b id="viewer-watch-count">0 films</b><small>Saved in this browser</small></div>
+            <div class="metric"><span>Investment interests</span><b id="viewer-investment-count">0</b><small>Non-binding</small></div>
           </div>
-          <div class="portal-card"><h3>Users & subscriptions</h3><div class="portal-list">
-            <div class="portal-row"><strong>Wanjiku M. · Viewer</strong><span>0712 ••• ••• · Monthly · Active until 14 Dec</span><button class="button ghost small" type="button" data-user-action="Pause">Pause</button></div>
-            <div class="portal-row"><strong>Kamau Films · Creator</strong><span>0722 ••• ••• · Creator monthly · Active</span><button class="button ghost small" type="button" data-user-action="Review">Review</button></div>
-            <div class="portal-row"><strong>Coast Media · Advertiser</strong><span>0700 ••• ••• · 1 booking · Active</span><button class="button ghost small" type="button" data-user-action="Review">Review</button></div>
-          </div><p class="portal-note">Sample users only. Production management requires verified identity, permission checks, audit logs, and privacy controls.</p></div>
+          <div class="portal-card"><h3>Continue exploring</h3><p>Subscribers can watch any approved film below.</p><div class="portal-list" id="catalog-list"></div><video id="player" controls hidden style="width:100%;margin-top:12px;border-radius:8px"></video><p class="portal-note" id="player-note"></p></div>
+          <div class="portal-card"><h3>My payments</h3><div class="portal-list" id="viewer-payments"></div><button class="button small" type="button" data-payment="viewer">Buy a plan</button></div>
+          <div class="portal-card"><h3>Watch Later</h3><div class="portal-list" id="viewer-watch-later-list"></div></div>
         </div>
-        <div class="portal-view" data-panel="admin-finance" hidden>
-          <div class="portal-card"><h3>Revenue reconciliation</h3><div class="portal-list">
-            <div class="portal-row"><strong>Subscriptions · gross KES 24,000</strong><span>Creator 50% = KES 12,000 · Platform 50% = KES 12,000</span></div>
-            <div class="portal-row"><strong>Advertising · gross KES 8,000</strong><span>Creator 70% = KES 5,600 · Platform 30% = KES 2,400</span></div>
-            <div class="portal-row"><strong>Crowdfunding · gross KES 186,500</strong><span>Escrow KES 186,500 · Released KES 0 · Refunded KES 0</span></div>
+        <div class="portal-view" data-panel="crowdfunder-dashboard" hidden>
+          <div class="portal-card"><h3>Film investment opportunities</h3><p>Investors may contribute 1–40% of a project budget; filmmakers/producers contribute the remaining 60–99%. This describes project funding only, not a guaranteed return. Register non-binding interest below; no money is taken.</p><div class="portal-list" id="investor-opportunities"></div></div>
+          <div class="portal-card"><h3>My investments</h3><div class="portal-list" id="investor-payments"></div></div>
+          <div class="portal-card"><h3>My investment interests</h3><div class="portal-list" id="investor-interests"></div></div>
+          <div class="demo-banner">No investment terms or returns are set and no investment is accepted. Film investments may be regulated and can lose value; obtain qualified legal and financial review before offering or accepting funds.</div>
+        </div>
+        <div class="portal-view" data-panel="advertiser-dashboard" hidden>
+          <div class="portal-grid">
+            <div class="metric"><span>Bookings</span><b id="advertiser-booking-count">0</b><small>All requests</small></div>
+            <div class="metric"><span>Confirmed</span><b id="advertiser-confirmed-count">0</b><small>Payment verified</small></div>
+            <div class="metric"><span>Total confirmed spend</span><b id="advertiser-spend">KES 0</b><small>Via Till payments</small></div>
+          </div>
+          <div class="portal-card"><h3>Advertiser workspace</h3><p>Browse pre-roll and mid-roll inventory and pay for a slot. Ad delivery and impression counting start once streaming is live.</p><button class="button small" type="button" data-open-view="advertiser-slots">Browse available slots</button></div>
+          <div class="portal-card"><h3>My bookings &amp; schedules</h3><div class="portal-list" id="advertiser-bookings"></div></div>
+        </div>
+        <div class="portal-view" data-panel="advertiser-slots" hidden>
+          <div class="portal-card"><h3>Available advertising slots</h3><div class="portal-list">
+            <div class="portal-row"><div><strong>The Long Way Home · Pre-roll</strong><br><span>Fixed slot · KES 2,000 · 15–30 seconds</span></div><button type="button" class="button small" data-ad-book="The Long Way Home pre-roll" data-ad-price="2000">Book &amp; pay</button></div>
+            <div class="portal-row"><div><strong>Milele · Mid-roll</strong><br><span>Fixed slot · KES 450 · 30-second slot</span></div><button type="button" class="button small" data-ad-book="Milele mid-roll" data-ad-price="450">Book &amp; pay</button></div>
+            <div class="portal-row"><div><strong>Saltwater · Pre-roll</strong><br><span>Fixed slot · KES 1,500 · 15–30 seconds</span></div><button type="button" class="button small" data-ad-book="Saltwater pre-roll" data-ad-price="1500">Book &amp; pay</button></div>
           </div></div>
-          <div class="portal-card"><h3>Payment requests (local demo records)</h3><div class="portal-list" id="admin-transactions"></div><p class="portal-note">Demo-pending entries are not M-Pesa transactions. Never reconcile or pay out based on browser state.</p></div>
-          <div class="portal-card"><h3>Payout calculation example</h3><div class="formula">Gross subscription revenue KES 24,000 − platform share KES 12,000 = creator net KES 12,000.</div><div class="formula">Gross advertising revenue KES 8,000 − platform commission KES 2,400 = creator net KES 5,600.</div></div>
-        </div>
-        <div class="portal-view" data-panel="admin-ads" hidden>
-          <div class="portal-card"><h3>Ad slot inventory & bookings</h3><div class="portal-list">
-            <div class="portal-row"><div><strong>The Long Way Home · Pre-roll</strong><br><span>Fixed · KES 2,000 · 15–30 sec</span></div><span class="admin-status">Available</span></div>
-            <div class="portal-row"><div><strong>Milele · Mid-roll</strong><br><span>CPM · KES 450 · 30-sec slot</span></div><span class="admin-status">Booked · Coast Media</span></div>
-            <div class="portal-row"><div><strong>Saltwater · Pre-roll</strong><br><span>Fixed · KES 1,500 · 15–30 sec</span></div><span class="admin-status">Creative review</span></div>
-          </div><p class="portal-note">Bookings and impression counts are sample values. Production requires server-side schedule conflict checks, creative review, and playback-tied impression events.</p></div>
         </div>
       </section>
     </div>
     <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
       <div class="modal">
         <button class="close" type="button" aria-label="Close sign in">×</button>
-        <div class="eyebrow">Phone verification</div>
+        <div class="eyebrow">Account</div>
         <h2 id="auth-title">Sign in to Brainiax</h2>
-        <p class="modal-intro">Enter your phone number to request a one-time passcode.</p>
+        <p class="modal-intro" id="auth-intro">Choose your account type and enter your phone number.</p>
+        <div class="form-row" id="auth-name-row" hidden><label for="auth-name">Your name or business name</label><input id="auth-name" type="text" autocomplete="name" placeholder="e.g. Amani Films"></div>
+        <div class="form-row"><label for="auth-role">Account type</label><select id="auth-role"><option value="viewer">Viewer</option><option value="filmmaker">Filmmaker</option><option value="advertiser">Advertiser</option><option value="crowdfunder">Film investor (revenue share)</option><option value="admin" id="auth-admin-option" hidden disabled>Administrator</option></select></div>
         <div class="form-row"><label for="auth-phone">Kenyan phone number</label><input id="auth-phone" type="tel" inputmode="tel" placeholder="0712 345 678" autocomplete="tel"></div>
-        <div class="form-row" id="otp-row" hidden><label for="auth-otp">One-time passcode</label><input id="auth-otp" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"></div>
-        <button class="button submit-payment" type="button" id="request-otp">Send demo OTP</button>
-        <p class="disclaimer">Demo only: no SMS is sent and this screen does not authenticate an account or protect access.</p>
+        <div class="form-row"><label for="auth-password">Password</label><input id="auth-password" type="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="At least 8 characters"></div>
+        <button class="button submit-payment" type="button" id="request-otp">Sign in</button>
+        <p class="disclaimer">Passwords are hashed on the server and sessions use a secure cookie. Investor accounts are only a UI preview; no investment is offered, accepted, or paid.</p>
+        <p class="disclaimer"><a href="#" id="forgot-link">Forgot password?</a></p>
         <div class="status-message" id="auth-status" role="status"></div>
       </div>
     </div>
+    <div class="modal-backdrop" id="tool-modal" role="dialog" aria-modal="true"><div class="modal"><button class="close" type="button" id="tool-close" aria-label="Close">×</button><h2 id="tool-title"></h2><div id="tool-body"></div></div></div>
     <div class="toast" id="toast" role="status"></div>
     <script>
       (() => {
@@ -701,15 +736,25 @@
         const authModal = $("#auth-modal");
         const status = $("#payment-status");
         const storageKey = "brainiax-mvp-v1";
-        const initialState = { watchLater: [], pending: [], campaigns: [], submissions: [], settings: {} };
+        const initialState = { watchLater: [], pending: [], campaigns: [], submissions: [], settings: {}, accounts: {}, session: null };
         let state = { ...initialState, ...JSON.parse(localStorage.getItem(storageKey) || "{}") };
         let currentType = "viewer";
         let currentCampaign = "";
         let selectedAmount = 500;
         let selectedPlan = "monthly";
         let selectedAdPrice = 0;
-        let otpRequested = false;
+        let currentPayment = null;
+        let publicSettings = null;
+        let authMode = "signin";
         let toastTimer;
+
+        fetch("/api/me").then((r) => r.json()).then(({ user }) => {
+          if (user) state.accounts[user.phone] = user;
+          const stale = state.session && (!user || user.phone !== state.session);
+          state.session = user ? user.phone : null;
+          saveState();
+          if (stale || user) updateAccountHeader();
+        }).catch(() => {});
 
         function saveState() {
           localStorage.setItem(storageKey, JSON.stringify(state));
@@ -723,8 +768,25 @@
           toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
         }
 
+        function normalizePhone(value) {
+          const phone = value.replace(/[^\d+]/g, "");
+          if (phone.startsWith("+254")) return phone.slice(1);
+          if (phone.startsWith("0")) return `254${phone.slice(1)}`;
+          return phone;
+        }
+
+        function updateAccountHeader() {
+          const account = state.session && state.accounts[state.session];
+          const accountButton = $("#account-button");
+          const getStarted = $("#get-started-button");
+          accountButton.textContent = account ? `${account.name} · Account` : "Sign in";
+          accountButton.setAttribute("aria-label", account ? `Open ${account.role} account` : "Sign in");
+          getStarted.hidden = Boolean(account);
+          $("#signout-button").hidden = !account;
+        }
+
         function amountForPayment() {
-          if (currentType === "pledge") {
+          if (currentType === "investment") {
             const custom = $("#custom-amount-row").hidden ? selectedAmount : Number($("#custom-amount").value);
             return custom;
           }
@@ -735,7 +797,7 @@
         function updatePaymentSummary() {
           const amount = amountForPayment();
           $("#payment-summary").textContent = Number.isFinite(amount) && amount > 0
-            ? `Amount: KES ${amount.toLocaleString("en-KE")} · ${currentType === "pledge" ? `pledge for ${currentCampaign}` : currentType === "ad" ? `ad booking: ${currentCampaign}` : `${selectedPlan} ${currentType} membership`}`
+            ? `Indicative interest: KES ${amount.toLocaleString("en-KE")} · ${currentType === "investment" ? `revenue-share investment in ${currentCampaign}` : currentType === "ad" ? `ad booking: ${currentCampaign}` : `${selectedPlan} ${currentType} membership`}`
             : "Select an amount to continue.";
         }
 
@@ -747,6 +809,10 @@
           selectedPlan = "monthly";
           status.classList.remove("show");
           status.textContent = "";
+          currentPayment = null;
+          $("#mpesa-code-row").hidden = true;
+          $("#mpesa-code").value = "";
+          $("#payer-phone").readOnly = false;
           $("#payer-phone").value = "";
           $("#custom-amount").value = "";
           $("#custom-amount-row").hidden = true;
@@ -755,26 +821,29 @@
           $("#confirm-payment").hidden = false;
           $(".disclaimer").hidden = false;
           $$(".amount-button").forEach((button) => button.classList.toggle("selected", button.dataset.amount === "500"));
-          $("#pledge-content").hidden = type !== "pledge";
-          $("#subscription-content").hidden = type === "pledge" || type === "ad";
-          $("#confirm-payment").textContent = "Request M-Pesa prompt";
+          $("#investment-content").hidden = type !== "investment";
+          $("#investment-disclosure").hidden = type !== "investment";
+          $("#payment-modal .payment-box").hidden = type === "investment";
+          $("#subscription-content").hidden = type === "investment" || type === "ad";
+          $("#confirm-payment").textContent = type === "investment" ? "Register non-binding interest" : "Get payment instructions";
+          $("label[for='payer-phone']").textContent = type === "investment" ? "Investor contact phone" : "M-Pesa phone number";
 
-          if (type === "pledge") {
-            $("#modal-eyebrow").textContent = "Support a Kenyan film";
+          if (type === "investment") {
+            $("#modal-eyebrow").textContent = "Film revenue-share investment";
             $("#modal-title").textContent = campaign;
-            $("#modal-intro").textContent = "Choose a pledge amount. Successful payments would be held in campaign escrow pending goal and milestone checks.";
-            $("#payment-reference").textContent = "Rewards: KES 500 digital premiere credit · KES 2,500 signed poster · KES 10,000 associate producer credit.";
+            $("#modal-intro").textContent = "Review the proposed opportunity and register non-binding interest. Investment terms are not yet available.";
+            $("#payment-reference").textContent = "Revenue share percentage, eligible revenue definition, term, reporting, and payout schedule: not configured.";
           } else if (type === "ad") {
             $("#modal-eyebrow").textContent = "Advertiser booking";
             $("#modal-title").textContent = "Book an ad slot";
-            $("#modal-intro").textContent = "Confirm the advertiser contact number for this sample slot. Real bookings require conflict checks and verified payment.";
+            $("#modal-intro").textContent = "Pay for this slot to our M-Pesa Buy Goods till; the booking is confirmed once an administrator verifies your payment.";
             $("#payment-reference").textContent = `${campaign} · sample rate KES ${price.toLocaleString("en-KE")}.`;
           } else {
             const creator = type === "creator";
             $("#modal-eyebrow").textContent = creator ? "Filmmaker membership" : "Viewer membership";
             $("#modal-title").textContent = creator ? "Bring your stories to the screen." : "Watch the stories you love.";
-            $("#modal-intro").textContent = "Choose a plan and request an M-Pesa STK prompt. Plans are demo values and no payment request is sent.";
-            $("#payment-reference").textContent = `Role: ${creator ? "creator" : "viewer"} · Payment status changes only after a trusted Daraja callback.`;
+            $("#modal-intro").textContent = "Sign in, choose a plan, and pay to our M-Pesa Buy Goods till. Access activates once an administrator confirms your payment.";
+            $("#payment-reference").textContent = `Role: ${creator ? "creator" : "viewer"} · Payment status changes only after administrator confirmation.`;
             const plans = creator
               ? [{ id: "monthly", name: "Filmmaker monthly", price: 300, detail: "Creator access · 30 days" }]
               : [{ id: "daily", name: "Daily pass", price: 20, detail: "All access · 24 hours" }, { id: "monthly", name: "Monthly pass", price: 300, detail: "All access · 30 days" }];
@@ -834,69 +903,82 @@
           });
         }
 
-        function renderCreatedCampaigns() {
-          const list = $("#created-campaigns");
+        const fmtKes = (n) => `KES ${Number(n).toLocaleString("en-KE")}`;
+        const fmtDate = (t) => new Date(t * 1000).toLocaleDateString("en-KE");
+        let dash = { payments: [], interests: [], films: [], campaigns: [], sub_until: 0 };
+
+        async function refreshDashboard() {
+          try {
+            dash = await api("/api/dashboard");
+            const account = state.session && state.accounts[state.session];
+            if (account) account.sub_until = dash.sub_until;
+          } catch { /* keep last known data */ }
+          renderRoleDashboards();
+        }
+
+        function fillList(id, items, emptyText, build) {
+          const list = $(id);
           list.replaceChildren();
-          state.campaigns.forEach((campaign) => {
-            const row = document.createElement("div");
-            row.className = "portal-row";
-            const title = document.createElement("strong");
-            title.textContent = campaign.title;
-            const goal = document.createElement("span");
-            goal.textContent = `Goal KES ${campaign.goal.toLocaleString("en-KE")} · saved locally`;
-            row.append(title, goal);
-            list.append(row);
-          });
+          if (!items.length) {
+            const empty = document.createElement("p");
+            empty.className = "portal-note";
+            empty.textContent = emptyText;
+            list.append(empty);
+            return;
+          }
+          items.forEach((item) => list.append(build(item)));
+        }
+
+        function rowOf(title, detail, status) {
+          const row = document.createElement("div");
+          row.className = "portal-row";
+          const left = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = title;
+          left.append(strong);
+          if (detail) {
+            const span = document.createElement("span");
+            span.textContent = detail;
+            left.append(document.createElement("br"), span);
+          }
+          row.append(left);
+          if (status) row.append(badge(status));
+          return row;
+        }
+
+        function paymentRow(p) {
+          const subject = p.kind === "ad" ? p.target : p.kind === "investment" ? "Film investment" : p.kind === "creator" ? "Filmmaker plan" : `Viewer ${p.plan} pass`;
+          const hint = p.status === "PENDING" ? " · awaiting your M-Pesa code" : p.refund_requested ? " · refund requested" : "";
+          const row = rowOf(`${subject} · ${fmtKes(p.amount)}`, `Ref ${p.ref} · ${fmtDate(p.created_at)}${hint}`, p.status);
+          if (p.status === "PENDING") {
+            row.append(userButton("Enter M-Pesa code", async () => {
+              const code = prompt(`Pay ${fmtKes(p.amount)} to Till ${dash.till || "555555"} with reference ${p.ref}, then enter the 10-character M-Pesa code:`);
+              if (code) await api(`/api/payments/${p.id}/code`, { method: "POST", body: JSON.stringify({ code }) });
+            }));
+          }
+          if (p.kind === "investment" && p.status === "CONFIRMED" && !p.refund_requested) {
+            row.append(userButton("Request refund", async () => {
+              if (confirm("Request a refund? Not possible once funds have been released to the filmmaker.")) {
+                await api(`/api/payments/${p.id}/refund`, { method: "POST", body: "{}" });
+              }
+            }, true));
+          }
+          if (p.kind === "ad" && p.status === "CONFIRMED") {
+            const sch = (dash.schedules || {})[p.id];
+            if (sch) row.append(badge(`${sch.impressions} impressions · ${sch.start}→${sch.end}`));
+            else row.append(userButton("Schedule ad", () => scheduleAd(p)));
+          }
+          return row;
+        }
+
+        function renderCreatedCampaigns() {
+          fillList("#created-campaigns", dash.campaigns || [], "No campaigns yet.", (c) =>
+            rowOf(c.title, `Budget ${fmtKes(c.budget)} · investor ${c.investor_pct}% / producers ${100 - c.investor_pct}%`, c.status));
         }
 
         function renderSubmissions() {
-          const list = $("#created-submissions");
-          list.replaceChildren();
-          state.submissions.forEach((submission) => {
-            const row = document.createElement("div");
-            row.className = "portal-row";
-            const title = document.createElement("strong");
-            title.textContent = submission.title;
-            const review = document.createElement("span");
-            review.textContent = submission.status;
-            row.append(title, review);
-            list.append(row);
-          });
-          const queue = $("#review-queue");
-          queue.replaceChildren();
-          const sample = document.createElement("div");
-          sample.className = "portal-row";
-          sample.innerHTML = "<div><strong>Submitted film · Sample title</strong><br><span>KFCB checklist: classification certificate, age rating, content advisories, rights clearance</span></div>";
-          const sampleButton = document.createElement("button");
-          sampleButton.type = "button";
-          sampleButton.className = "button small";
-          sampleButton.textContent = "Approve";
-          sampleButton.addEventListener("click", () => {
-            sampleButton.textContent = "Approved · demo";
-            sampleButton.disabled = true;
-            notify("Demo review status updated only in this page");
-          });
-          sample.append(sampleButton);
-          queue.append(sample);
-          state.submissions.forEach((submission, index) => {
-            const row = document.createElement("div");
-            row.className = "portal-row";
-            const title = document.createElement("strong");
-            title.textContent = `${submission.title} · ${submission.status}`;
-            const reviewButton = document.createElement("button");
-            reviewButton.type = "button";
-            reviewButton.className = "button small";
-            reviewButton.textContent = submission.status === "Approved (demo)" ? "Approved · demo" : "Approve";
-            reviewButton.disabled = submission.status === "Approved (demo)";
-            reviewButton.addEventListener("click", () => {
-              state.submissions[index].status = "Approved (demo)";
-              saveState();
-              renderSubmissions();
-              notify("Demo review status updated only in this page");
-            });
-            row.append(title, reviewButton);
-            queue.append(row);
-          });
+          fillList("#created-submissions", dash.films || [], "No films submitted yet.", (f) =>
+            rowOf(f.title, `${f.genre} · ${fmtDate(f.created_at)}`, f.status));
         }
 
         function toggleWatchLater(name) {
@@ -914,73 +996,476 @@
           notify(saved ? "Removed from Watch Later" : "Added to Watch Later");
         }
 
-        function renderAdminTransactions() {
-          const list = $("#admin-transactions");
-          list.replaceChildren();
-          if (!state.pending.length) {
-            const empty = document.createElement("p");
-            empty.className = "portal-note";
-            empty.textContent = "No local demo payment requests have been recorded.";
-            list.append(empty);
-            return;
-          }
-          state.pending.slice().reverse().forEach((record) => {
-            const row = document.createElement("div");
-            row.className = "portal-row";
-            const details = document.createElement("strong");
-            const subject = record.kind === "pledge" ? record.campaign : record.kind === "ad" ? record.campaign : `${record.kind} · ${record.plan}`;
-            details.textContent = `${subject} · KES ${Number(record.amount).toLocaleString("en-KE")}`;
-            const statusLabel = document.createElement("span");
-            statusLabel.className = "admin-status";
-            statusLabel.textContent = record.status;
-            row.append(details, statusLabel);
-            list.append(row);
+        function renderRoleDashboards() {
+          const account = state.session && state.accounts[state.session];
+          const subUntil = dash.sub_until || account?.sub_until || 0;
+          const planText = subUntil ? `Active until ${new Date(subUntil * 1000).toLocaleDateString("en-KE")}` : "No active plan";
+          $("#viewer-membership").textContent = planText;
+          $("#cr-plan").textContent = planText;
+          $("#viewer-watch-count").textContent = `${state.watchLater.length} films`;
+          $("#viewer-investment-count").textContent = String(dash.interests.length);
+          const subs = dash.payments.filter((p) => p.kind !== "ad" && p.kind !== "investment");
+          fillList("#viewer-payments", subs, "No payments yet.", paymentRow);
+          fillList("#creator-payments", subs, "No payments yet.", paymentRow);
+          fillList("#viewer-watch-later-list", state.watchLater, "Your saved films will appear here.", (film) => rowOf(film));
+          fillList("#investor-interests", dash.interests, "You have not registered any interest yet.", (i) =>
+            rowOf(i.campaign, `Indicative interest ${fmtKes(i.amount)} · non-binding · ${fmtDate(i.created_at)}`));
+          const ads = dash.payments.filter((p) => p.kind === "ad");
+          const confirmed = ads.filter((p) => p.status === "CONFIRMED");
+          $("#advertiser-booking-count").textContent = String(ads.length);
+          $("#advertiser-confirmed-count").textContent = String(confirmed.length);
+          $("#advertiser-spend").textContent = fmtKes(confirmed.reduce((sum, p) => sum + p.amount, 0));
+          fillList("#advertiser-bookings", ads, "No bookings yet. Browse slots to book one.", paymentRow);
+          const films = dash.films || [];
+          const campaigns = dash.campaigns || [];
+          $("#cr-films").textContent = String(films.length);
+          $("#cr-films-detail").textContent = `${films.filter((f) => f.status === "APPROVED").length} approved · ${films.filter((f) => f.status === "PENDING").length} in review`;
+          $("#cr-campaigns").textContent = String(campaigns.length);
+          $("#cr-campaigns-detail").textContent = `${campaigns.filter((c) => c.status === "APPROVED").length} approved`;
+          renderCreatedCampaigns();
+          renderSubmissions();
+          renderFilmUploads();
+          renderEarnings();
+          renderMilestones();
+          fillList("#investor-payments", dash.payments.filter((p) => p.kind === "investment"), "No investments yet.", paymentRow);
+          if ($("#catalog-list")) renderCatalog();
+          fillList("#investor-opportunities", [
+            { title: "Under the Jacaranda", detail: "Sample project · 40% of KES 750,000 budget" },
+            { title: "Voices of the Tana", detail: "Sample project · revenue-share terms pending" },
+            ...(dash.approved_campaigns || [])
+          ], "", (c) => {
+            const row = rowOf(c.title, c.detail);
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "button small";
+            button.textContent = c.id ? "Invest (escrow)" : "Register interest";
+            button.addEventListener("click", () => (c.id ? investDialog(c) : showPayment("investment", c.title)));
+            row.append(button);
+            return row;
           });
         }
 
-        function openPortal(role) {
-          const isAdmin = role === "admin";
-          $(".portal").classList.toggle("admin-mode", isAdmin);
-          $("#portal-eyebrow").textContent = isAdmin ? "Platform administration" : "Creator workspace";
-          $("#portal-title").textContent = isAdmin ? "Admin panel" : "Creator studio";
-          $("#portal-description").textContent = isAdmin
-            ? "Operations console for content, campaigns, users, finance, ads and platform settings."
-            : "Revenue, campaign and content tools. Changes in this demo stay in this browser.";
-          $$(".creator-only").forEach((tab) => tab.hidden = isAdmin);
-          $$(".admin-only").forEach((tab) => tab.hidden = !isAdmin);
-          const initialView = isAdmin ? "admin-dashboard" : "overview";
-          $$(".portal-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.view === initialView));
-          $$(".portal-view").forEach((view) => view.hidden = view.dataset.panel !== initialView);
-          renderWatchLater();
-          renderCreatedCampaigns();
-          renderSubmissions();
-          renderAdminTransactions();
-          $("#admin-pending-count").textContent = String(1 + state.pending.length + state.submissions.filter((item) => item.status === "Review pending").length);
-          if (state.settings && Object.keys(state.settings).length) {
-            Object.entries(state.settings).forEach(([name, value]) => {
+        function userButton(label, handler, ghost) {
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = `button small${ghost ? " ghost" : ""}`;
+          el.textContent = label;
+          el.addEventListener("click", async () => {
+            el.disabled = true;
+            try { await handler(); } catch (error) { notify(error.message); }
+            refreshDashboard();
+            el.disabled = false;
+          });
+          return el;
+        }
+
+        const toolModal = $("#tool-modal");
+        function openTool(title, build) {
+          $("#tool-title").textContent = title;
+          const body = $("#tool-body");
+          body.replaceChildren();
+          build(body);
+          toolModal.classList.add("open");
+        }
+        const closeTool = () => toolModal.classList.remove("open");
+        $("#tool-close").addEventListener("click", closeTool);
+        toolModal.addEventListener("click", (e) => { if (e.target === toolModal) closeTool(); });
+
+        function field(labelText, attrs) {
+          const wrap = document.createElement("div");
+          wrap.className = "form-row";
+          const label = document.createElement("label");
+          label.textContent = labelText;
+          const input = document.createElement(attrs.tag || "input");
+          Object.entries(attrs).forEach(([k, v]) => { if (k !== "tag") input[k] = v; });
+          wrap.append(label, input);
+          return [wrap, input];
+        }
+
+        function note(parent, text) {
+          const el = document.createElement("p");
+          el.className = "portal-note";
+          el.textContent = text;
+          parent.append(el);
+          return el;
+        }
+
+        function scheduleAd(p) {
+          openTool(`Schedule: ${p.target}`, (body) => {
+            const today = new Date().toISOString().slice(0, 10);
+            const [r1, start] = field("Start date", { type: "date", value: today, min: today });
+            const [r2, end] = field("End date (max 90 days)", { type: "date", value: today, min: today });
+            const [r3, creative] = field("Ad message (5–200 characters)", { tag: "textarea", maxLength: 200 });
+            const go = document.createElement("button");
+            go.className = "button";
+            go.textContent = "Save schedule";
+            const msg = note(body, "Only one advertiser can hold a slot on any given day.");
+            go.addEventListener("click", async () => {
+              try {
+                await api(`/api/ads/${p.id}/schedule`, { method: "POST", body: JSON.stringify({ start: start.value, end: end.value, creative: creative.value }) });
+                closeTool(); notify("Ad scheduled"); refreshDashboard();
+              } catch (error) { msg.textContent = error.message; }
+            });
+            body.prepend(r1, r2, r3);
+            body.append(go);
+          });
+        }
+
+        async function investDialog(c) {
+          const terms = await api("/api/terms");
+          openTool(`Invest in ${c.title}`, (body) => {
+            const pre = document.createElement("pre");
+            pre.style.cssText = "white-space:pre-wrap;max-height:200px;overflow:auto;font-size:12px";
+            pre.textContent = terms.text;
+            const [r1, amount] = field(`Amount (KES, min ${terms.min})`, { type: "number", min: terms.min });
+            const [r2, phone] = field("Your M-Pesa phone", { type: "tel", placeholder: "0712 345 678" });
+            const check = document.createElement("input");
+            check.type = "checkbox";
+            const lab = document.createElement("label");
+            lab.append(check, " I have read and accept these terms.");
+            const go = document.createElement("button");
+            go.className = "button";
+            go.textContent = "Get payment instructions";
+            const msg = note(body, "");
+            go.addEventListener("click", async () => {
+              try {
+                const res = await api("/api/payments", { method: "POST", body: JSON.stringify({
+                  kind: "investment", campaign_id: c.id, amount: Number(amount.value), payer_phone: phone.value,
+                  accept_terms: check.checked ? terms.version : "" }) });
+                msg.textContent = `Pay KES ${res.payment.amount.toLocaleString("en-KE")} by M-Pesa Buy Goods to Till ${res.till} with reference ${res.payment.ref}, then use "Enter M-Pesa code" under My investments.`;
+                go.hidden = true;
+                refreshDashboard();
+              } catch (error) { msg.textContent = error.message; }
+            });
+            body.prepend(pre, r1, r2, lab);
+            body.append(go);
+          });
+        }
+
+        async function uploadVideo(film, input) {
+          const file = input.files[0];
+          if (!file) return;
+          notify("Uploading…");
+          const res = await fetch(`/api/films/${film.id}/video`, { method: "POST", headers: { "Content-Type": file.type || "application/octet-stream" }, body: file });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Upload failed.");
+          notify("Upload received; processing video");
+        }
+
+        function renderFilmUploads() {
+          fillList("#film-uploads", dash.films || [], "Submit a film first.", (f) => {
+            const row = rowOf(`${f.title} · ${f.rating || "unrated"}`, `Video: ${f.video_status} · ${f.views} views`, f.status);
+            const input = document.createElement("input");
+            input.type = "file";
+            input.accept = "video/mp4,video/webm";
+            input.hidden = true;
+            input.addEventListener("change", async () => { try { await uploadVideo(f, input); } catch (e) { notify(e.message); } refreshDashboard(); });
+            const pick = userButton(f.video_status === "NONE" ? "Upload video" : "Replace video", async () => input.click(), true);
+            row.append(input, pick);
+            return row;
+          });
+        }
+
+        function renderEarnings() {
+          const e = dash.earnings;
+          if (!e) return;
+          fillList("#cr-earnings", [
+            ["Views", `${e.views}`], ["Ad impressions", `${e.impressions}`],
+            ["Subscription earnings", fmtKes(e.subscriptions)], ["Ad earnings", fmtKes(e.ads)],
+            ["Already requested / paid", fmtKes(e.paid_out)], ["Available to withdraw", fmtKes(e.available)]
+          ], "", ([k, v]) => rowOf(k, v));
+          fillList("#cr-payouts", dash.payouts || [], "No payouts requested yet.", (o) =>
+            rowOf(`${fmtKes(o.amount)} · ${fmtDate(o.created_at)}`, o.mpesa_code ? `M-Pesa ${o.mpesa_code}` : "", o.status));
+        }
+
+        function renderMilestones() {
+          fillList("#cr-milestones", dash.campaigns || [], "No campaigns yet.", (c) => {
+            const box = document.createElement("div");
+            box.append(rowOf(c.title, `Held in escrow ${fmtKes(c.raised)} · budget ${fmtKes(c.budget)}`, c.status));
+            (c.milestones || []).forEach((m) => {
+              const row = rowOf(`${m.title} · ${m.pct}%`, m.status === "RELEASED" ? `Released ${fmtKes(m.amount)}` : "", m.status);
+              if (m.status === "PENDING") {
+                row.append(userButton("Submit evidence", async () => {
+                  const evidence = prompt("Describe the evidence that this milestone is complete (link or text):");
+                  if (evidence) await api(`/api/milestones/${m.id}/submit`, { method: "POST", body: JSON.stringify({ evidence }) });
+                }, true));
+              }
+              box.append(row);
+            });
+            if (c.status === "APPROVED") {
+              box.append(userButton("Add milestone", async () => {
+                const title = prompt("Milestone title (e.g. Principal photography complete):");
+                const pct = title && prompt("Percent of held funds released at this milestone (all milestones total ≤ 100):");
+                if (title && pct) await api(`/api/campaigns/${c.id}/milestones`, { method: "POST", body: JSON.stringify({ title, pct: Number(pct) }) });
+              }, true));
+            }
+            return box;
+          });
+        }
+
+        async function renderCatalog() {
+          try {
+            const { films } = await api("/api/catalog");
+            fillList("#catalog-list", films, "No films are available to watch yet.", (f) => {
+              const row = rowOf(f.title, `${f.genre} · ${f.rating} · by ${f.creator}`);
+              row.append(userButton("Watch", () => playFilm(f)));
+              return row;
+            });
+          } catch { /* ignore */ }
+        }
+
+        async function playFilm(f) {
+          const player = $("#player"), msg = $("#player-note");
+          let ad = null;
+          try { ad = await api(`/api/films/${f.id}/ad`); } catch { /* no ad or not subscribed */ }
+          const probe = await fetch(`/api/films/${f.id}/stream`, { headers: { Range: "bytes=0-0" } });
+          if (probe.status === 402 || probe.status === 401) {
+            msg.textContent = probe.status === 401 ? "Sign in to watch." : "An active subscription is required to watch. Buy a plan below.";
+            player.hidden = true;
+            return;
+          }
+          msg.textContent = ad?.ad?.creative ? `Sponsored: ${ad.ad.creative}` : "";
+          player.src = `/api/films/${f.id}/stream`;
+          player.hidden = false;
+          player.play().catch(() => {});
+        }
+
+        function addRow(list, title, detail, ...extras) {
+          const row = document.createElement("div");
+          row.className = "portal-row";
+          const left = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = title;
+          left.append(strong);
+          if (detail) {
+            const span = document.createElement("span");
+            span.textContent = detail;
+            left.append(document.createElement("br"), span);
+          }
+          row.append(left, ...extras);
+          list.append(row);
+        }
+
+        function badge(text) {
+          const el = document.createElement("span");
+          el.className = "admin-status";
+          el.textContent = text;
+          return el;
+        }
+
+        function actionButton(label, handler, ghost) {
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = `button small${ghost ? " ghost" : ""}`;
+          el.textContent = label;
+          el.addEventListener("click", async () => {
+            el.disabled = true;
+            try { await handler(); } catch (error) { notify(error.message); }
+            renderAdmin();
+          });
+          return el;
+        }
+
+        async function renderAdmin() {
+          try {
+            const [stats, payments, users, audit] = await Promise.all([
+              api("/api/admin/stats"), api("/api/admin/payments"), api("/api/admin/users"), api("/api/admin/audit")
+            ]);
+            const [payouts, resets, escrow, adsAdmin] = await Promise.all([
+              api("/api/admin/payouts"), api("/api/admin/resets"), api("/api/admin/escrow"), api("/api/admin/ads")
+            ]);
+            const total = Object.values(stats.roles).reduce((a, b) => a + b, 0);
+            $("#adm-users").textContent = String(total);
+            $("#adm-roles").textContent = Object.entries(stats.roles).map(([r, n]) => `${n} ${r}`).join(" · ");
+            $("#adm-subs").textContent = String(stats.active_subscriptions);
+            $("#admin-pending-count").textContent = String((stats.payment_status.SUBMITTED || 0) + stats.films_pending + stats.campaigns_pending + (stats.payouts_pending || 0));
+            $("#adm-till").textContent = stats.till;
+
+            const activity = $("#adm-audit");
+            activity.replaceChildren();
+            if (!audit.audit.length) addRow(activity, "No admin activity yet", "");
+            audit.audit.slice(0, 10).forEach((a) => addRow(activity, `${a.action} · ${a.name || "admin"}`, `${a.detail} · ${fmtDate(a.at)}`));
+
+            const revenue = $("#adm-revenue");
+            revenue.replaceChildren();
+            addRow(revenue, `Subscriptions · gross ${fmtKes(stats.subscriptions.gross)}`, `Creator ${stats.subscriptions.share}% = ${fmtKes(stats.subscriptions.creator)} · Platform = ${fmtKes(stats.subscriptions.platform)}`);
+            addRow(revenue, `Advertising · gross ${fmtKes(stats.ads.gross)}`, `Creator ${stats.ads.share}% = ${fmtKes(stats.ads.creator)} · Platform commission = ${fmtKes(stats.ads.platform)}`);
+
+            const list = $("#admin-transactions");
+            list.replaceChildren();
+            if (!payments.payments.length) addRow(list, "No payments yet", "");
+            payments.payments.forEach((p) => {
+              const subject = p.kind === "ad" ? p.target : `${p.kind} · ${p.plan}`;
+              const actions = p.status === "SUBMITTED"
+                ? [actionButton("Confirm", () => api(`/api/admin/payments/${p.id}/confirm`, { method: "POST" })),
+                   actionButton("Reject", () => api(`/api/admin/payments/${p.id}/reject`, { method: "POST" }), true)]
+                : [];
+              addRow(list, `${subject} · ${fmtKes(p.amount)}`, `${p.user} (${p.user_phone}) · ref ${p.ref} · code ${p.mpesa_code || "not submitted"} · ${fmtDate(p.created_at)}`, badge(p.status), ...actions);
+            });
+
+            const userList = $("#adm-user-list");
+            userList.replaceChildren();
+            users.users.forEach((u) => {
+              const sub = u.sub_active ? `Active until ${fmtDate(u.sub_until)}` : "No active plan";
+              const action = u.role === "admin" ? null : u.suspended
+                ? actionButton("Restore", () => api(`/api/admin/users/${u.id}/restore`, { method: "POST" }), true)
+                : actionButton("Suspend", () => api(`/api/admin/users/${u.id}/suspend`, { method: "POST" }), true);
+              addRow(userList, `${u.name} · ${u.role}`, `${u.phone} · ${sub}`, badge(u.suspended ? "Suspended" : "Active"), ...(action ? [action] : []));
+            });
+
+            const [films, camps] = await Promise.all([api("/api/admin/films"), api("/api/admin/campaigns")]);
+            const decide = (kind, id) => [
+              actionButton("Approve", () => api(`/api/admin/${kind}/${id}/approve`, { method: "POST" })),
+              actionButton("Reject", () => api(`/api/admin/${kind}/${id}/reject`, { method: "POST" }), true)];
+            fillList("#review-queue", films.films, "No films submitted yet.", (f) => {
+              let checks = 0; try { checks = JSON.parse(f.checklist || "[]").length; } catch { /* legacy */ }
+              const row = rowOf(`${f.title} · ${f.genre} · rated ${f.rating || "?"}`, `${f.name} · KFCB ${f.kfcb_ref || "none"} · compliance ${checks} items ticked · video ${f.video_status} · ${f.synopsis.slice(0, 100)}`, f.status);
+              if (f.status === "PENDING") row.append(...decide("films", f.id));
+              return row;
+            });
+            fillList("#adm-campaigns", camps.campaigns, "No campaigns submitted yet.", (c) => {
+              const row = rowOf(c.title, `${c.name} · budget ${fmtKes(c.budget)} · investor ${c.investor_pct}%`, c.status);
+              if (c.status === "PENDING") row.append(...decide("campaigns", c.id));
+              return row;
+            });
+            fillList("#adm-interests", camps.interests, "No interests registered yet.", (i) =>
+              rowOf(i.campaign, `${i.name} · ${fmtKes(i.amount)} · ${fmtDate(i.created_at)}`));
+            fillList("#adm-ad-bookings", adsAdmin.ads, "No ad bookings yet.", (p) =>
+              rowOf(`${p.target} · ${fmtKes(p.amount)}`, `${p.name} · ${p.start ? `${p.start}→${p.end} · ${p.impressions} impressions` : "not scheduled"}`, p.status));
+            fillList("#adm-payouts", payouts.payouts, "No payout requests.", (o) => {
+              const row = rowOf(`${o.name} · ${fmtKes(o.amount)}`, `${o.phone} · ${fmtDate(o.created_at)}${o.mpesa_code ? ` · ${o.mpesa_code}` : ""}`, o.status);
+              if (o.status === "REQUESTED") {
+                row.append(actionButton("Mark paid", async () => {
+                  const code = prompt(`Send ${fmtKes(o.amount)} to ${o.phone} from the till, then enter the 10-character M-Pesa code:`);
+                  if (code) await api(`/api/admin/payouts/${o.id}/paid`, { method: "POST", body: JSON.stringify({ code }) });
+                }), actionButton("Reject", () => api(`/api/admin/payouts/${o.id}/reject`, { method: "POST", body: "{}" }), true));
+              }
+              return row;
+            });
+            fillList("#adm-resets", resets.resets, "No pending reset requests.", (r) => {
+              const row = rowOf(`${r.name} · ${r.phone}`, `Requested ${fmtDate(r.requested_at)}${r.issued ? " · code issued" : ""}`);
+              row.append(actionButton(r.issued ? "Re-issue code" : "Issue code", async () => {
+                const res = await api(`/api/admin/resets/${r.id}/issue`, { method: "POST", body: "{}" });
+                alert(`One-time code for ${r.phone}: ${res.code}\nValid for 30 minutes. Read it to the user by phone.`);
+              }));
+              return row;
+            });
+            fillList("#adm-escrow", escrow.campaigns, "No approved campaigns.", (c) => {
+              const box = document.createElement("div");
+              box.append(rowOf(c.title, `${c.filmmaker} · target ${fmtKes(c.target)} · held ${fmtKes(c.held)} · released ${fmtKes(c.released)}`));
+              c.investments.forEach((i) => {
+                const row = rowOf(`Investment ${fmtKes(i.amount)} · ${i.name}`, `ref ${i.ref}${i.refund_requested ? " · REFUND REQUESTED" : ""}`, i.status);
+                if (i.status === "CONFIRMED") row.append(actionButton("Refund", async () => {
+                  if (confirm(`Refund ${fmtKes(i.amount)}? Send it back via M-Pesa yourself.`)) await api(`/api/admin/investments/${i.id}/refund`, { method: "POST", body: "{}" });
+                }, true));
+                box.append(row);
+              });
+              c.milestones.forEach((m) => {
+                const row = rowOf(`Milestone: ${m.title} · ${m.pct}%`, m.evidence || "", m.status);
+                if (m.status === "SUBMITTED") row.append(
+                  actionButton("Release", () => api(`/api/admin/milestones/${m.id}/release`, { method: "POST", body: "{}" })),
+                  actionButton("Reject", () => api(`/api/admin/milestones/${m.id}/reject`, { method: "POST", body: "{}" }), true));
+                box.append(row);
+              });
+              return box;
+            });
+            const cfg = await api("/api/admin/settings");
+            Object.entries(cfg).forEach(([name, value]) => {
               const input = $(`[name="${name}"]`, $("#settings-form"));
               if (input) input.value = value;
             });
+          } catch (error) {
+            notify(error.message);
           }
+        }
+
+        function showAuth(mode, role = "viewer") {
+          authMode = mode;
+          $("#auth-phone").value = "";
+          $("#auth-password").value = "";
+          $("#auth-password").autocomplete = mode === "signup" ? "new-password" : "current-password";
+          const adminOption = $("#auth-admin-option");
+          adminOption.hidden = adminOption.disabled = mode === "signup";
+          $("#auth-name").value = "";
+          $("#auth-role").value = role;
+          $("#auth-name-row").hidden = authMode !== "signup";
+                    $("#auth-title").textContent = authMode === "signup" ? "Create your Brainiax account" : "Sign in to Brainiax";
+          $("#auth-intro").textContent = authMode === "signup"
+            ? "Choose an account type. One phone number can hold one account."
+            : "Choose the account type linked to your phone number.";
+          $("#request-otp").textContent = authMode === "signup" ? "Create account" : "Sign in";
+          $("#auth-status").classList.remove("show");
+          $("#auth-status").textContent = "";
+          authModal.classList.add("open");
+          document.body.style.overflow = "hidden";
+          (authMode === "signup" ? $("#auth-name") : $("#auth-phone")).focus();
+        }
+
+        function updateFundingSplit() {
+          const investorPercent = Math.min(40, Math.max(1, Number($("#campaign-form [name='investorFundingPercent']").value) || 1));
+          $("#producer-contribution-preview").textContent = `Investors: ${investorPercent}% · Filmmaker/producer contribution: ${100 - investorPercent}%. This is a funding split, not a guaranteed investment return.`;
+        }
+
+        function openPortal(role) {
+          const account = state.session && state.accounts[state.session];
+          if (role === "filmmaker" && account?.role !== "filmmaker") {
+            if (account) {
+              notify("Creator Studio is private. Sign out before using a filmmaker account.");
+            } else {
+              showAuth("signup", "filmmaker");
+            }
+            return;
+          }
+          if (role === "admin" && account?.role !== "admin") {
+            if (account) notify("Administrator access required. Sign out and sign in as an administrator.");
+            else showAuth("signin", "admin");
+            return;
+          }
+          const isAdmin = role === "admin";
+          $(".portal").classList.toggle("admin-mode", isAdmin);
+          const roleLabels = { viewer: "Viewer", filmmaker: "Filmmaker", advertiser: "Advertiser", crowdfunder: "Film investor" };
+          const initialViews = {
+            admin: "admin-dashboard",
+            viewer: "viewer-dashboard",
+            filmmaker: "overview",
+            advertiser: "advertiser-dashboard",
+            crowdfunder: "crowdfunder-dashboard"
+          };
+          $("#portal-eyebrow").textContent = isAdmin ? "Platform administration" : `${roleLabels[role] || "Brainiax"} workspace`;
+          $("#portal-title").textContent = isAdmin ? "Admin panel" : `${roleLabels[role] || "Account"} home`;
+          $("#portal-description").textContent = isAdmin
+            ? "Operations console for content, campaigns, users, finance, ads and platform settings."
+            : "Your Brainiax workspace.";
+          $$(".creator-only").forEach((tab) => tab.hidden = role !== "filmmaker");
+          $$(".viewer-only").forEach((tab) => tab.hidden = role !== "viewer");
+          $$(".supporter-only").forEach((tab) => tab.hidden = role !== "crowdfunder");
+          $$(".advertiser-only").forEach((tab) => tab.hidden = role !== "advertiser");
+          $$(".admin-only").forEach((tab) => tab.hidden = !isAdmin);
+          const initialView = initialViews[role] || "overview";
+          $$(".portal-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.view === initialView));
+          $$(".portal-view").forEach((view) => view.hidden = view.dataset.panel !== initialView);
+          renderWatchLater();
+          if (account?.role === "admin") renderAdmin();
+          else refreshDashboard();
           portal.classList.add("open");
           document.body.style.overflow = "hidden";
         }
 
         document.querySelectorAll("[data-payment]").forEach((button) => button.addEventListener("click", () => showPayment(button.dataset.payment)));
         $$("[data-auth]").forEach((button) => button.addEventListener("click", () => {
-          otpRequested = false;
-          $("#auth-phone").value = "";
-          $("#auth-otp").value = "";
-          $("#otp-row").hidden = true;
-          $("#request-otp").textContent = "Send demo OTP";
-          $("#auth-status").classList.remove("show");
-          $("#auth-status").textContent = "";
-          authModal.classList.add("open");
-          document.body.style.overflow = "hidden";
-          $("#auth-phone").focus();
+          if (button.id === "account-button" && state.session && state.accounts[state.session]) {
+            openPortal(state.accounts[state.session].role);
+            return;
+          }
+          showAuth(button.dataset.auth, "viewer");
         }));
-        document.querySelectorAll("[data-pledge]").forEach((button) => button.addEventListener("click", () => showPayment("pledge", button.dataset.pledge)));
+        document.querySelectorAll("[data-investment]").forEach((button) => button.addEventListener("click", () => showPayment("investment", button.dataset.investment)));
         document.querySelectorAll("[data-portal]").forEach((button) => button.addEventListener("click", () => openPortal(button.dataset.portal)));
+        $$("[data-open-view]").forEach((button) => button.addEventListener("click", () => {
+          const targetView = button.dataset.openView;
+          $$(".portal-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.view === targetView));
+          $$(".portal-view").forEach((view) => view.hidden = view.dataset.panel !== targetView);
+        }));
         document.querySelectorAll("[data-ad-book]").forEach((button) => button.addEventListener("click", () => {
           portal.classList.remove("open");
           showPayment("ad", button.dataset.adBook, Number(button.dataset.adPrice));
@@ -990,9 +1475,10 @@
             if (event.target.closest(".watch-button")) return;
             $("#modal-eyebrow").textContent = "Brainiax preview";
             $("#modal-title").textContent = card.dataset.film;
-            $("#modal-intro").textContent = "This sample title has no video source configured. Playback, HLS adaptive bitrate, resume progress and ad impressions require a configured media backend.";
+            $("#modal-intro").textContent = "No video is available in this demo. Production playback will require an active viewer subscription and use short-lived authorized stream links, encryption/DRM where supported, session limits, and viewer-specific forensic watermarks to deter piracy. These controls reduce unauthorized copying but cannot eliminate it.";
             $("#subscription-content").hidden = true;
-            $("#pledge-content").hidden = true;
+            $("#investment-content").hidden = true;
+            $("#investment-disclosure").hidden = true;
             $("#payment-modal .payment-box").hidden = true;
             $("#payer-phone").parentElement.hidden = true;
             $("#confirm-payment").hidden = true;
@@ -1024,27 +1510,50 @@
             document.body.style.overflow = "";
           }
         });
-        $("#request-otp").addEventListener("click", () => {
+        $("#request-otp").addEventListener("click", async () => {
           const message = $("#auth-status");
-          if (!/^(\+?254|0)?[17]\d{8}$/.test($("#auth-phone").value.replace(/[^\d+]/g, ""))) {
-            message.textContent = "Enter a valid Kenyan mobile number, such as 0712 345 678.";
-            message.classList.add("show");
-            $("#auth-phone").focus();
-            return;
+          const button = $("#request-otp");
+          const fail = (text) => { message.textContent = text; message.classList.add("show"); };
+          const phone = normalizePhone($("#auth-phone").value);
+          if (!/^254[17]\d{8}$/.test(phone)) return fail("Enter a valid Kenyan mobile number, such as 0712 345 678.");
+          const password = $("#auth-password").value;
+          if (password.length < 8) return fail("Password must be at least 8 characters.");
+          const payload = { phone, password, role: $("#auth-role").value };
+          if (authMode === "signup") {
+            payload.name = $("#auth-name").value.trim();
+            if (payload.name.length < 2) return fail("Enter your name or business name to create an account.");
           }
-          if (!otpRequested) {
-            otpRequested = true;
-            $("#otp-row").hidden = false;
-            $("#request-otp").textContent = "Verify demo OTP";
-            message.textContent = "Demo OTP created locally: enter 123456. No SMS was sent.";
-            message.classList.add("show");
-            $("#auth-otp").focus();
-            return;
+          button.disabled = true;
+          try {
+            const response = await fetch(authMode === "signup" ? "/api/signup" : "/api/login", {
+              method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+            });
+            const data = await response.json();
+            if (!response.ok) return fail(data.error || "Something went wrong. Try again.");
+            const account = data.user;
+            state.accounts[account.phone] = account;
+            state.session = account.phone;
+            saveState();
+            updateAccountHeader();
+            authModal.classList.remove("open");
+            document.body.style.overflow = "";
+            $("#auth-password").value = "";
+            notify(`Signed in to your ${account.role} account`);
+            openPortal(account.role);
+          } catch {
+            fail("Could not reach the server. Run it with: python3 server.py");
+          } finally {
+            button.disabled = false;
           }
-          message.textContent = $("#auth-otp").value === "123456"
-            ? "Demo OTP accepted. This prototype does not create a real session or grant protected access."
-            : "The demo OTP is 123456.";
-          message.classList.add("show");
+        });
+        $("#signout-button").addEventListener("click", () => {
+          fetch("/api/logout", { method: "POST" }).catch(() => {});
+          state.session = null;
+          saveState();
+          updateAccountHeader();
+          portal.classList.remove("open");
+          document.body.style.overflow = "";
+          notify("Signed out of this browser");
         });
         $(".portal-close").addEventListener("click", () => {
           portal.classList.remove("open");
@@ -1057,6 +1566,7 @@
         $$(".portal-tab").forEach((tab) => tab.addEventListener("click", () => {
           $$(".portal-tab").forEach((item) => item.classList.toggle("active", item === tab));
           $$(".portal-view").forEach((view) => view.hidden = view.dataset.panel !== tab.dataset.view);
+          renderRoleDashboards();
         }));
         $$("[data-admin-milestone]").forEach((button) => button.addEventListener("click", () => {
           button.textContent = "Reviewed · no release";
@@ -1092,62 +1602,151 @@
           updatePaymentSummary();
         }));
         $("#custom-amount").addEventListener("input", updatePaymentSummary);
+        async function api(path, options = {}) {
+          const response = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || "Request failed.");
+          return data;
+        }
+
+        async function handleTillPayment() {
+          const say = (text) => { status.textContent = text; status.classList.add("show"); };
+          const account = state.session && state.accounts[state.session];
+          if (!account) {
+            modal.classList.remove("open");
+            showAuth("signin", currentType === "ad" ? "advertiser" : currentType === "creator" ? "filmmaker" : "viewer");
+            return;
+          }
+          const button = $("#confirm-payment");
+          button.disabled = true;
+          try {
+            if (currentPayment) {
+              await api(`/api/payments/${currentPayment.id}/code`, { method: "POST", body: JSON.stringify({ code: $("#mpesa-code").value }) });
+              $("#mpesa-code-row").hidden = true;
+              button.hidden = true;
+              say("Code received. An administrator will verify it against the till statement and activate your access.");
+              return;
+            }
+            const phone = $("#payer-phone").value;
+            if (phone && !/^(\+?254|0)?[17]\d{8}$/.test(phone.replace(/[^\d+]/g, ""))) return say("Enter a valid Kenyan mobile number, such as 0712 345 678.");
+            const body = { kind: currentType, payer_phone: phone };
+            if (currentType === "ad") body.target = currentCampaign; else body.plan = selectedPlan;
+            const { payment, till } = await api("/api/payments", { method: "POST", body: JSON.stringify(body) });
+            currentPayment = payment;
+            $("#payer-phone").readOnly = true;
+            $("#mpesa-code-row").hidden = false;
+            button.textContent = "I have paid · submit code";
+            say(`Open M-Pesa → Lipa na M-Pesa → Buy Goods and Services → Till ${till}. Amount: KES ${payment.amount.toLocaleString("en-KE")}. Reference: ${payment.ref}. Then enter the confirmation code from the SMS below.`);
+          } catch (error) {
+            say(error.message);
+          } finally {
+            button.disabled = false;
+          }
+        }
+
         $("#confirm-payment").addEventListener("click", () => {
-          const phone = $("#payer-phone").value.replace(/[^\d+]/g, "");
+          if (currentType !== "investment") { handleTillPayment(); return; }
           const amount = amountForPayment();
-          if (!/^(\+?254|0)?[17]\d{8}$/.test(phone)) {
-            status.textContent = "Enter a valid Kenyan mobile number, such as 0712 345 678 or +254 712 345 678.";
-            status.classList.add("show");
-            $("#payer-phone").focus();
+          if (!state.session) {
+            modal.classList.remove("open");
+            showAuth("signin", "crowdfunder");
             return;
           }
-          if (!Number.isFinite(amount) || amount < (currentType === "pledge" ? 50 : 1)) {
-            status.textContent = currentType === "pledge" ? "Pledges must be at least KES 50." : "Select a valid payment amount.";
+          if (!Number.isFinite(amount) || amount < 50) {
+            status.textContent = "Indicated interest must be at least KES 50.";
             status.classList.add("show");
             return;
           }
-          const record = {
-            id: `demo-${Date.now()}`,
-            kind: currentType,
-            campaign: currentCampaign,
-            plan: selectedPlan,
-            amount,
-            status: "DEMO_PENDING",
-            createdAt: new Date().toISOString()
-          };
-          state.pending.push(record);
-          saveState();
-          status.textContent = `DEMO ONLY: simulated request for KES ${amount.toLocaleString("en-KE")} recorded as pending. No STK prompt was sent and no money was collected. A server callback is required to mark a real payment successful.`;
-          status.classList.add("show");
-          $("#payer-phone").value = "";
+          api("/api/interests", { method: "POST", body: JSON.stringify({ campaign: currentCampaign, amount }) }).then(() => {
+            status.textContent = `Interest of ${fmtKes(amount)} recorded for ${currentCampaign}. This is non-binding: no investment terms exist and no money was taken.`;
+            status.classList.add("show");
+            refreshDashboard();
+          }).catch((error) => { status.textContent = error.message; status.classList.add("show"); });
         });
-        $("#campaign-form").addEventListener("submit", (event) => {
+        $("#campaign-form").addEventListener("submit", async (event) => {
           event.preventDefault();
-          const data = new FormData(event.currentTarget);
-          state.campaigns.push({ title: data.get("title"), goal: Number(data.get("goal")), synopsis: data.get("synopsis"), deadline: data.get("deadline"), rewards: data.get("rewards") });
-          saveState();
-          event.currentTarget.reset();
-          renderCreatedCampaigns();
-          notify("Demo campaign saved in this browser");
+          const form = event.currentTarget;
+          const data = new FormData(form);
+          try {
+            await api("/api/campaigns", { method: "POST", body: JSON.stringify({
+              title: data.get("title"), goal: Number(data.get("goal")), synopsis: data.get("synopsis"),
+              investor_pct: Number(data.get("investorFundingPercent")) }) });
+            form.reset();
+            updateFundingSplit();
+            notify("Campaign submitted for admin review");
+            refreshDashboard();
+          } catch (error) { notify(error.message); }
         });
-        $("#content-form").addEventListener("submit", (event) => {
+        $("#campaign-form [name='investorFundingPercent']").addEventListener("input", updateFundingSplit);
+        $("#payout-form").addEventListener("submit", async (event) => {
           event.preventDefault();
-          const title = new FormData(event.currentTarget).get("title");
-          state.submissions.push({ title, status: "Review pending" });
-          saveState();
-          event.currentTarget.reset();
-          renderSubmissions();
-          notify("Submission added to the local demo queue");
+          const form = event.currentTarget;
+          try {
+            await api("/api/payouts", { method: "POST", body: JSON.stringify({ amount: Number(new FormData(form).get("amount")) }) });
+            form.reset();
+            notify("Payout requested");
+            refreshDashboard();
+          } catch (error) { notify(error.message); }
         });
-        $("#ad-creative-form").addEventListener("submit", (event) => {
+        api("/api/compliance").then(({ items }) => {
+          const box = $("#compliance-list");
+          Object.entries(items).forEach(([key, text]) => {
+            const label = document.createElement("label");
+            label.style.display = "block";
+            const input = document.createElement("input");
+            input.type = "checkbox"; input.name = "checklist"; input.value = key; input.required = true;
+            label.append(input, ` ${text}`);
+            box.append(label);
+          });
+        }).catch(() => {});
+        $("#forgot-link").addEventListener("click", (event) => {
+          event.preventDefault();
+          authModal.classList.remove("open");
+          openTool("Reset your password", (body) => {
+            const msg = note(body, "Step 1: request a code. An administrator will contact you by phone and read you a one-time code. Step 2: enter it below.");
+            const [r1, phone] = field("Phone number", { type: "tel", placeholder: "0712 345 678" });
+            const [r2, code] = field("One-time code", { inputMode: "numeric", maxLength: 8 });
+            const [r3, pass] = field("New password (min 8)", { type: "password", minLength: 8, autocomplete: "new-password" });
+            const ask = document.createElement("button");
+            ask.className = "button ghost"; ask.textContent = "Request a code";
+            ask.addEventListener("click", async () => {
+              try { await api("/api/password/request", { method: "POST", body: JSON.stringify({ phone: phone.value }) });
+                msg.textContent = "If that number has an account, an administrator will contact you shortly."; } catch (e) { msg.textContent = e.message; }
+            });
+            const go = document.createElement("button");
+            go.className = "button"; go.textContent = "Set new password";
+            go.addEventListener("click", async () => {
+              try { await api("/api/password/reset", { method: "POST", body: JSON.stringify({ phone: phone.value, code: code.value, password: pass.value }) });
+                closeTool(); notify("Password changed. You can sign in now."); showAuth("signin"); } catch (e) { msg.textContent = e.message; }
+            });
+            body.append(r1, ask, r2, r3, go);
+          });
+        });
+        $("#content-form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const data = new FormData(form);
+          try {
+            await api("/api/films", { method: "POST", body: JSON.stringify({
+              title: data.get("title"), genre: data.get("genre"), synopsis: data.get("synopsis"), release: data.get("release"),
+              rating: data.get("rating"), kfcb_ref: data.get("kfcb_ref"), checklist: data.getAll("checklist") }) });
+            form.reset();
+            notify("Film submitted. Now upload its video under My films.");
+            refreshDashboard();
+          } catch (error) { notify(error.message); }
+        });
+        ["#ad-creative-form", "#advertiser-ad-form"].forEach((selector) => $(selector)?.addEventListener("submit", (event) => {
           event.preventDefault();
           notify("Creative details validated locally; no upload or booking was sent");
-        });
-        $("#settings-form").addEventListener("submit", (event) => {
+        }));
+        $("#settings-form").addEventListener("submit", async (event) => {
           event.preventDefault();
-          state.settings = Object.fromEntries(new FormData(event.currentTarget));
-          saveState();
-          notify("Demo settings saved locally");
+          try {
+            await api("/api/admin/settings", { method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))) });
+            notify("Settings saved");
+          } catch (error) {
+            notify(error.message);
+          }
         });
         $$("[data-milestone]").forEach((button) => button.addEventListener("click", () => {
           button.textContent = "Reviewed · no release";
@@ -1166,6 +1765,7 @@
           menuToggle.setAttribute("aria-expanded", "false");
           menuToggle.textContent = "☰";
         }));
+        updateAccountHeader();
       })();
     </script>
   </body>

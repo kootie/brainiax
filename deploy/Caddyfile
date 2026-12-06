@@ -1,0 +1,10 @@
+# Replace with your domain. Caddy obtains and renews HTTPS certificates automatically.
+brainiax.example.com {
+	request_body {
+		max_size 310MB
+	}
+	reverse_proxy 127.0.0.1:8000 {
+		header_up Host {host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

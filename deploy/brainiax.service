@@ -1,0 +1,17 @@
+[Unit]
+Description=Brainiax
+After=network.target
+
+[Service]
+User=brainiax
+WorkingDirectory=/opt/brainiax
+Environment=BRAINIAX_DB=/var/lib/brainiax/brainiax.db
+Environment=BRAINIAX_MEDIA=/var/lib/brainiax/media
+ExecStart=/usr/bin/python3 /opt/brainiax/server.py --host 127.0.0.1 --port 8000
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/brainiax
+
+[Install]
+WantedBy=multi-user.target
